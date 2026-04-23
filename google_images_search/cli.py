@@ -10,15 +10,7 @@ from .fetch_resize_save import FetchResizeSave, __version__
 @click.option('-k', '--developer_key', help='Developer API key')
 @click.option('-c', '--custom_search_cx', help='Custom Search CX')
 def cli(ctx, developer_key, custom_search_cx):
-    click.echo()
-    click.secho(f'GOOGLE IMAGES SEARCH {__version__}', fg='yellow')
-    click.echo()
-
-    ctx.obj = {
-        'object': FetchResizeSave(
-            developer_key, custom_search_cx
-        )
-    }
+    pass
 
 
 IMAGE_TYPES = ('clipart', 'face', 'lineart', 'stock', 'photo',
@@ -58,46 +50,4 @@ def search(ctx, query, num, safe, filetype, imagetype, imagesize,
            dominantcolor, usagerights, download_path, width, height,
            custom_file_name):
 
-    usagerights = '|'.join(usagerights)
-    if imagesize:
-        imagesize = imagesize.upper()
-    search_params = {
-        'q': query,
-        'num': num,
-        'safe': safe,
-        'fileType': filetype,
-        'imgType': imagetype,
-        'rights': usagerights,
-        'imgSize': imagesize,
-        'imgDominantColor': dominantcolor
-    }
-
-    try:
-        gis = ctx.obj['object']
-
-        with gis:
-            gis.search(search_params, download_path,
-                       width, height, custom_file_name)
-
-        results = ctx.obj['object'].results()
-
-        if results:
-            for image in results:
-                click.echo(image.url)
-                if image.path:
-                    click.secho(image.path, fg='blue')
-                    if not image.resized:
-                        click.secho('[image is not resized]', fg='red')
-                else:
-                    click.secho('[image is not downloaded]', fg='red')
-                click.echo()
-        else:
-            click.secho('No images found!', fg='red')
-
-    except GoogleBackendException:
-        click.secho('Error occurred trying to fetch '
-                    'images from Google. Please try again.', fg='red')
-
-    except googleapiclient.errors.HttpError as e:
-        click.secho(f'Google reported an error: {str(e)}', fg='red')
-        return
+    pass
